@@ -8,6 +8,7 @@ import { PostViewer } from "./Profiles";
 import { PlaneIcon } from "./Messages";
 import * as api from "../lib/api";
 import { timeAgo } from "../utils/helpers";
+import { POST_MUSCLES, POST_TYPES, matchesCategory } from "../data/social";
 
 // Posts and clips share one id space for likes/saves/comment counts: "clip:<id>" for learning clips, "post:<id>" for posts.
 const clipKey=item=>item.kind==="curated"?item.key:`post:${item.id}`;
@@ -53,7 +54,7 @@ export default function SocialTab({user,posts,actions,onGoToProfile}){
   const feedItems=[...posts.map(p=>({...p,feedKey:p.id})),...(clips||[]).filter(c=>c.kind==="curated").map(c=>({...c,feedKey:c.key}))]
     .sort((a,b)=>b.createdAt-a.createdAt);
   const filteredPosts=feedItems.filter(p=>{
-    if(filterMuscle!=="All"&&p.muscle!==filterMuscle&&p.muscle!=="All")return false;
+    if(!matchesCategory(p.muscle,filterMuscle))return false;
     if(filterSkill!=="All"&&p.skill!==filterSkill&&p.skill!=="All")return false;
     return true;
   });
@@ -73,8 +74,8 @@ export default function SocialTab({user,posts,actions,onGoToProfile}){
         <div className="search-container"><svg className="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input className="search-input" placeholder="Search people, exercises, clips…" value={searchQ} onFocus={()=>setSearchFocused(true)} onChange={e=>setSearchQ(e.target.value)}/>{searching&&<button className="search-cancel" onClick={()=>{setSearchQ("");setSearchFocused(false);}}>Cancel</button>}</div>
         {!searching&&<div className="chip-row">{[["feed","🎬 Feed"],["clips","▶ Clips"]].map(([v,l])=><button key={v} className={`chip ${view===v?"active":""}`} onClick={()=>{setView(v);setSearchQ("");}}>{l}</button>)}{<button className={`chip ${showFilters?"active":""}`} onClick={()=>setShowFilters(p=>!p)}>⚙ Filter</button>}<div className="feed-icons"><button className="bell-btn" onClick={()=>setShowInbox(true)} aria-label={actions.unread?`Notifications, ${actions.unread} new`:"Notifications"}>🔔{actions.unread>0&&<span className="bell-badge">{actions.unread>9?"9+":actions.unread}</span>}</button><button className="bell-btn" onClick={actions.openMessages} aria-label={actions.dmUnread?`Messages, ${actions.dmUnread} unread`:"Messages"}><PlaneIcon size={16}/>{actions.dmUnread>0&&<span className="bell-badge">{actions.dmUnread>9?"9+":actions.dmUnread}</span>}</button></div></div>}
         {showFilters&&!searching&&<div style={{paddingTop:8}}>
-          <div style={{fontSize:10,fontWeight:700,textTransform:"uppercase",letterSpacing:"1px",color:"var(--muted2)",marginBottom:6}}>Muscle Group</div>
-          <div className="filter-row">{["All","Chest","Back","Legs","Shoulders","Arms","Core","Cardio"].map(m=><button key={m} className={`filter-pill ${filterMuscle===m?"active":""}`} onClick={()=>setFilterMuscle(m)}>{m}</button>)}</div>
+          <div style={{fontSize:10,fontWeight:700,textTransform:"uppercase",letterSpacing:"1px",color:"var(--muted2)",marginBottom:6}}>Category</div>
+          <div className="filter-row">{["All",...POST_TYPES,...POST_MUSCLES].map(m=><button key={m} className={`filter-pill ${filterMuscle===m?"active":""}`} onClick={()=>setFilterMuscle(m)}>{m==="PR"?"🏆 PR":m==="Content"?"🎬 Content":m}</button>)}</div>
           <div style={{fontSize:10,fontWeight:700,textTransform:"uppercase",letterSpacing:"1px",color:"var(--muted2)",marginBottom:6,marginTop:8}}>Skill Level</div>
           <div className="filter-row">{["All","Beginner","Intermediate","Advanced"].map(s=><button key={s} className={`filter-pill ${filterSkill===s?"active":""}`} onClick={()=>setFilterSkill(s)}>{s}</button>)}</div>
         </div>}

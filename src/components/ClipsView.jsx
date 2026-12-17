@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import * as api from "../lib/api";
-import { SKILL_TAGS } from "../data/social";
+import { SKILL_TAGS, matchesCategory } from "../data/social";
 import { WORKOUTS } from "../data/workouts";
 import { Sheet, ActionSheet, ReportSheet, BlockSheet, Avatar } from "./Moderation";
 import { ReelVideo, useCue, CueBadge, CommentIcon } from "./Reel";
@@ -22,7 +22,7 @@ export default function ClipsView({user,actions,clips,onChanged,filterMuscle,fil
   const [framing,setFraming]=useState(null); // clip being re-framed (admin)
   const scrollerRef=useRef(null);
   const filtered=(clips||[]).filter(c=>{
-    if(filterMuscle&&filterMuscle!=="All"&&c.muscle!==filterMuscle&&c.muscle!=="All")return false;
+    if(!matchesCategory(c.muscle,filterMuscle))return false;
     if(filterSkill&&filterSkill!=="All"&&c.skill!==filterSkill&&c.skill!=="All")return false;
     return true;
   });

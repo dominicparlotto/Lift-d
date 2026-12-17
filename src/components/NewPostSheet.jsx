@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { Sheet } from "./Moderation";
 import { hasProfanity, PROFANITY_MESSAGE } from "../utils/profanity";
+import { POST_MUSCLES, POST_TYPES } from "../data/social";
 
 const MAX_MB=50, MAX_VIDEO_SECONDS=180;
 
@@ -56,9 +57,13 @@ export default function NewPostSheet({user,actions,onClose,onPosted}){
         <div className="upload-area" onClick={()=>fileRef.current.click()}><div style={{fontSize:32,marginBottom:8}}>📸</div><div style={{fontSize:14,fontWeight:600,marginBottom:4}}>Add a photo or video</div><div style={{fontSize:12,color:"var(--muted)"}}>Optional · MP4, MOV, JPG, PNG</div></div>
       )}
       <textarea className="input-field" maxLength={2000} placeholder="Write a caption…" value={caption} onChange={e=>setCaption(e.target.value)} style={{width:"100%",minHeight:80,resize:"none",marginBottom:12}}/>
-      <select className="input-field" style={{width:"100%",marginBottom:10,cursor:"pointer"}} value={muscle} onChange={e=>setMuscle(e.target.value)} aria-label="Muscle group">
-        <option value="All">Muscle group (optional)</option>
-        {["Chest","Back","Legs","Shoulders","Arms","Core","Cardio"].map(m=><option key={m} value={m}>{m}</option>)}
+      <select className="input-field" style={{width:"100%",marginBottom:10,cursor:"pointer"}} value={muscle} onChange={e=>setMuscle(e.target.value)} aria-label="Category">
+        <option value="All">Muscle group or type (optional)</option>
+        <optgroup label="Type">
+          <option value="PR">🏆 PR</option>
+          <option value="Content">🎬 Content</option>
+        </optgroup>
+        <optgroup label="Muscle group">{POST_MUSCLES.map(m=><option key={m} value={m}>{m}</option>)}</optgroup>
       </select>
       <div className="field-hint" style={{marginBottom:14}}>
         {isVideo?"Shows on your profile, in the Feed, and in Clips.":"Shows on your profile and in the Feed."}
