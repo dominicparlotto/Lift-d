@@ -245,7 +245,7 @@ export default function WorkoutTab({user,actions}){
           {exercises.map(ex=>{const mine=customByName[ex];return(
             <div key={ex}>
               <div className={`exercise-row ${selectedEx===ex?"selected":""}`} onClick={()=>{setSelectedEx(selectedEx===ex?null:ex);setConfirmRemove(null);}}>
-                <div style={{minWidth:0}}><div className="exercise-name">{ex}{mine&&<span className="custom-ex-tag">Yours</span>}</div><div className="exercise-sets">{getSets(ex).filter(s=>filled(ex,s)).length} {isDistance(ex)?`${distanceLabel(ex).toLowerCase()}s`:"sets"} logged</div></div>
+                <div style={{minWidth:0}}><div className="exercise-name">{ex}{mine&&<span className="custom-ex-tag">Yours</span>}</div><div className="exercise-sets">{(n=>`${n} ${isDistance(ex)?distanceLabel(ex).toLowerCase():"set"}${n===1?"":"s"} logged`)(getSets(ex).filter(s=>filled(ex,s)).length)}</div></div>
                 {formClip(ex)&&<button className="form-btn" onClick={e=>{e.stopPropagation();setPlaying(formClip(ex));}} aria-label={`Watch ${ex} form clip`}>▶ Form</button>}
                 {mine&&<button className={`custom-ex-remove ${confirmRemove===mine.id?"confirm":""}`} onClick={e=>{e.stopPropagation();removeExercise(mine);}}>{confirmRemove===mine.id?"Remove?":"✕"}</button>}
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" strokeWidth="2"><polyline points={selectedEx===ex?"18 15 12 9 6 15":"6 9 12 15 18 9"}/></svg>

@@ -12,9 +12,10 @@
   "plugins": {
     "SplashScreen": {
       "launchAutoHide": false,
-      "launchShowDuration": 0,
+      "launchShowDuration": 3000,
       "backgroundColor": "#080C18",
-      "showSpinner": false
+      "showSpinner": false,
+      "launchFadeOutDuration": 250
     },
     "PushNotifications": {
       "presentationOptions": [

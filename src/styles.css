@@ -287,7 +287,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);}
 .toggle-thumb{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform 0.2s;pointer-events:none;box-shadow:0 1px 4px rgba(0,0,0,0.3);}
 .toggle input:checked ~ .toggle-thumb{transform:translateX(18px);}
 /* AUTH */
-.auth-screen{min-height:100vh;display:flex;flex-direction:column;background:var(--bg);position:relative;overflow:hidden;}
+.auth-screen{min-height:100vh;display:flex;flex-direction:column;background:var(--bg);position:relative;overflow:hidden;overflow:clip;} /* clip: the glows stick out, and iOS would otherwise scroll a hidden-overflow box sideways when the keyboard opens */
 .auth-glow-1{position:absolute;top:-100px;left:-60px;width:280px;height:280px;background:radial-gradient(circle,rgba(79,142,247,0.2) 0%,transparent 70%);pointer-events:none;}
 .auth-glow-2{position:absolute;bottom:-60px;right:-60px;width:240px;height:240px;background:radial-gradient(circle,rgba(108,99,255,0.18) 0%,transparent 70%);pointer-events:none;}
 .auth-body{flex:1;display:flex;flex-direction:column;padding:0 28px;position:relative;z-index:1;}
@@ -539,3 +539,6 @@ button.profile-stat{background:none;border:none;border-right:1px solid var(--bor
 .follow-row{display:flex;align-items:center;gap:10px;padding:8px 16px;}
 .follow-row-who{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:none;border:none;padding:0;color:var(--text);font-family:var(--font);cursor:pointer;}
 .follow-row .btn{flex-shrink:0;min-width:96px;}
+/* iPhone app: the keyboard is up (class set from src/lib/native.js) — no tab bar, so the gym chat can use its space. */
+html.kb-open .nav{display:none;}
+html.kb-open .gym-room{height:calc(100vh - env(safe-area-inset-top)) !important;}

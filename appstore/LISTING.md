@@ -13,7 +13,7 @@ Copy each field into App Store Connect → your app. Character limits are checke
 | Primary category | Health & Fitness |
 | Secondary category | Social Networking |
 | Content rights | **Yes**, it contains third-party content: the learning clips are free-licence stock video from Pexels and Mixkit, credited on each clip. You have the rights to use them. |
-| Copyright | `2026 Lift'd` (use your LLC's name once it exists) |
+| Copyright | `2026 Lift'd Labs LLC` |
 | Price | Free, no in-app purchases |
 | Devices | iPhone only (iPad is switched off in the Xcode project, so no iPad screenshots are needed) |
 
@@ -85,13 +85,16 @@ lifting,weightlifting,tracker,exercise,fitness,macros,buddy,beginner,strength,tr
 
 Required: **6.9" iPhone, 1320 × 2868** (Apple scales these down for smaller iPhones). 3–10 images. Taken from the iOS Simulator (iPhone 17 Pro Max) signed in as the demo account, so they show real app screens:
 
-1. Gym room: chat with "who's training now"
-2. Clips: a form clip with a coaching cue on screen
-3. Workout log: an exercise with sets and the ▶ Form button
-4. Profile: PRs and badges
-5. Feed: posts from the gym crew
-6. PR story card share sheet
-7. Nutrition: today's macros against targets
+Saved in `appstore/screenshots/` (JPEG, no transparency, taken Dec 18, 2026). Upload them in this order:
+
+1. `02-clips.jpg`: a form clip with a coaching cue on screen (strongest first image)
+2. `01-gym-room.jpg`: gym chat with "1 person is training here now"
+3. `03-workout-log.jpg`: Barbell Bench Press with three sets and the ▶ Form button
+4. `04-profile-prs.jpg`: profile with workouts / PRs and the PR cards
+5. `06-pr-story.jpg`: the shareable PR story card
+6. `07-nutrition.jpg`: today's macros against the bulk targets
+
+Not taken: the Feed, because other members' real accounts show up in it; keep real users out of marketing images.
 
 ## Age rating questionnaire
 

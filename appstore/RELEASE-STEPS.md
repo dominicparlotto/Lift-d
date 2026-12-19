@@ -2,6 +2,14 @@
 
 Steps marked **(you)** need your accounts, password or money. Everything else is already done in the code or is something Claude can do once you've finished your part.
 
+## 0. The business
+
+- ✅ **LLC formed:** Lift'd Labs LLC, Texas, effective Dec 17, 2026 (SOS file no. 6000109076). The Terms, Privacy Policy, site footers and the listing's copyright line use this name.
+- **(you)** **EIN** (free, instant): irs.gov → "Apply for an EIN online" → LLC, 1 member, Texas, "Started a new business", start date Dec 17, 2026. Download the CP 575 letter right away.
+- **(you)** **D-U-N-S number** (free, about 5 business days): developer.apple.com/enroll/duns-lookup. Use the legal name and address **exactly** as on the Certificate of Formation.
+- **(you)** Business bank account (with the EIN + formation certificate). Needed before the app earns money.
+- Every year by **May 15**: Texas franchise tax report + Public Information Report (most small LLCs owe $0 but must still file).
+
 ## 1. This Mac (one time)
 
 1. **(you)** Accept Xcode's licence. In Terminal, run the command below and enter your Mac password:
@@ -19,10 +27,10 @@ Steps marked **(you)** need your accounts, password or money. Everything else is
 
 ## 3. Apple Developer Program ($99/year)
 
-- **(you)** Enrol at developer.apple.com/programs.
-  - **As an individual:** your own name shows as the seller. Approval is usually quick.
-  - **As an organisation (your LLC):** the LLC's name shows as the seller. You need a free D-U-N-S number first, which can take 1–2 weeks.
-  - Decide this before enrolling, because switching later is a hassle.
+- **(you)** Once the D-U-N-S number arrives, enrol **as an organisation** at developer.apple.com/programs/enroll, so **Lift'd Labs LLC** shows as the seller.
+  - Use an Apple Account on the company domain if you can (for example support@joinliftd.com).
+  - Legal entity name: `Lift'd Labs LLC`. Website: `https://joinliftd.com`.
+  - Apple may phone you to confirm you can sign for the company. Approval usually takes a few days.
 - **(you)** Once approved, note your **Team ID** (Membership details page) and send it to Claude. It isn't secret: it goes into `public/.well-known/apple-app-site-association`, replacing `TEAMID`, which makes joinliftd.com/app links open the app.
 
 ## 4. Push notification key
@@ -52,7 +60,9 @@ This builds the app code, copies it into the Xcode project and opens Xcode. Then
 2. Tell Claude the **email only** (never the password). Claude runs `supabase/pending/seed_demo_account.sql`, which adds six weeks of workouts, PRs, food, posts, a gym with chat and a live check-in.
 3. **(you)** Put the email and password into App Store Connect → App Review Information.
 
-## 7. Screenshots
+## 7. Screenshots ✅ (Dec 18, 2026)
+
+Done: six screenshots are in `appstore/screenshots/` (see `LISTING.md` for the upload order). To retake them: 
 
 With the demo account seeded and the Xcode licence accepted, Claude can run the app in the iPhone 17 Pro Max simulator and save the 1320 × 2868 screenshots listed in `LISTING.md` into `appstore/screenshots/`.
 

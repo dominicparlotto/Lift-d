@@ -188,7 +188,7 @@ export function GymRoom({gymId,user,actions,onBack}){
       {icon:"🚫",label:`Block @${m.author?.username||"member"}`,danger:true,onSelect:()=>setBlockTarget({userId:m.authorId,username:m.author?.username||"member"})}];
 
   return(
-    <div style={{display:"flex",flexDirection:"column",height:"calc(100vh - 64px)"}}>
+    <div className="gym-room" style={{display:"flex",flexDirection:"column",height:"calc(100vh - 64px - env(safe-area-inset-top) - env(safe-area-inset-bottom))"}}>
       <div className="header" style={{paddingBottom:8,gap:10}}>
         <div style={{minWidth:0}}><button onClick={onBack} style={backBtn}>← Gyms</button><div className="header-title" style={{fontSize:17}}>{gym.name}</div><div className="header-sub">{plural(gym.memberCount,"member")}{gym.location?` · ${gym.location}`:""}</div></div>
         {member&&<div style={{display:"flex",gap:8,flexShrink:0}}><button className={`btn btn-sm ${view==="board"?"":"btn-ghost"}`} onClick={()=>setView(v=>v==="board"?"chat":"board")} aria-label="Leaderboard">🏆</button><button className="btn btn-sm btn-ghost" onClick={()=>setMenu("gym")} aria-label="Gym options">⋯</button></div>}

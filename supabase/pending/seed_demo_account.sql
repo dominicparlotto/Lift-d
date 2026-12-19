@@ -12,6 +12,7 @@ declare
   wk int;
   dow int;
   bump numeric;
+  today date := (now() at time zone 'America/Chicago')::date; -- the reviewer-facing "today" (server clock is UTC)
 begin
   select id into me from auth.users where lower(email) = lower(v_email);
   if me is null then raise exception 'No account with email %', v_email; end if;
@@ -36,8 +37,8 @@ begin
   -- so PRs, streaks, badges and the weekly chart all have something to show.
   for wk in 0..5 loop
     for dow in 0..4 loop
-      d := date_trunc('week', current_date)::date - (5 - wk) * 7 + dow;
-      continue when d > current_date;
+      d := date_trunc('week', today)::date - (5 - wk) * 7 + dow;
+      continue when d > today;
       bump := wk * 5;
       if dow = 0 then
         insert into public.workout_entries (user_id, day, exercise, muscle_group, sets, logged_at) values
@@ -68,10 +69,10 @@ begin
 
   -- Today's food (per-100 g values from src/data/foodDb.js, scaled to the portion).
   insert into public.food_entries (user_id, day, name, grams, calories, protein, carbs, fat) values
-    (me, current_date, 'Greek yogurt plain 2%', 200, 200, 34, 12, 1.4),
-    (me, current_date, 'Egg whole', 150, 233, 19.5, 1.5, 16.5),
-    (me, current_date, 'Chicken breast skinless', 200, 330, 62, 0, 8),
-    (me, current_date, 'White rice cooked', 250, 325, 6.8, 70, 0.8);
+    (me, today, 'Greek yogurt plain 2%', 200, 200, 34, 12, 1.4),
+    (me, today, 'Egg whole', 150, 233, 19.5, 1.5, 16.5),
+    (me, today, 'Chicken breast skinless', 200, 330, 62, 0, 8),
+    (me, today, 'White rice cooked', 250, 325, 6.8, 70, 0.8);
 
   -- Posts on the profile and in the feed.
   insert into public.posts (user_id, content, muscle, skill, equipment, created_at) values

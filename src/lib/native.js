@@ -5,6 +5,7 @@ import { App } from "@capacitor/app";
 import { Browser } from "@capacitor/browser";
 import { Filesystem, Directory } from "@capacitor/filesystem";
 import { Haptics, ImpactStyle, NotificationType } from "@capacitor/haptics";
+import { Keyboard } from "@capacitor/keyboard";
 import { PushNotifications } from "@capacitor/push-notifications";
 import { Share } from "@capacitor/share";
 import { SplashScreen } from "@capacitor/splash-screen";
@@ -79,6 +80,9 @@ export function initNative(theme) {
   if (!isNative) return;
   document.documentElement.classList.add("native");
   setStatusBarTheme(theme);
+  // Hide the bottom tab bar while the keyboard is up (it would otherwise ride up and cover what you're typing in).
+  Keyboard.addListener("keyboardWillShow", () => document.documentElement.classList.add("kb-open")).catch?.(() => {});
+  Keyboard.addListener("keyboardWillHide", () => document.documentElement.classList.remove("kb-open")).catch?.(() => {});
   // Never leave the splash up if something goes wrong while loading.
   setTimeout(hideSplash, 6000);
   // Outside web pages (Terms, Privacy, photo credits…) open in an in-app Safari sheet instead of
