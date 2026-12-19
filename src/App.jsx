@@ -25,7 +25,7 @@ export default function App(){
   const [loadError,setLoadError]=useState("");
   const [reloadKey,setReloadKey]=useState(0);
   const [posts,setPosts]=useState([]);
-  const [tab,setTab]=useState("nutrition");
+  const [tab,setTab]=useState("social"); // the app opens on the Feed
   const [toast,setToast]=useState("");
   // Gym invite links look like …/app/#join=CODE. Remember the code through sign-in/sign-up.
   const [joinCode,setJoinCode]=useState(()=>{
@@ -273,7 +273,7 @@ export default function App(){
     signOut:async()=>{
       await disablePush().catch(()=>{}); // stop this device getting the old account's alerts
       await supabase.auth.signOut();
-      setTab("nutrition");setScreens([]);setPosts([]);
+      setTab("social");setScreens([]);setPosts([]);
       window.history.replaceState(null,"",window.location.pathname); // drop #signup/#signin so the start screen shows
     },
     flash,
@@ -296,7 +296,7 @@ export default function App(){
       await disablePush().catch(()=>{});
       await api.deleteMyAccount(user.id);
       await supabase.auth.signOut().catch(()=>{}); // the account is already gone; this just clears the local session
-      setTab("nutrition");setScreens([]);setPosts([]);setUser(null);
+      setTab("social");setScreens([]);setPosts([]);setUser(null);
       window.history.replaceState(null,"",window.location.pathname);
     },"Couldn't delete your account — check your connection and try again."),
   };
@@ -308,8 +308,8 @@ export default function App(){
 
   const tabs=[
     {id:"nutrition",label:"Nutrition",icon:<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Z"/><path d="M12 8v4l3 3"/></svg>},
-    {id:"social",label:"Feed",icon:<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>},
     {id:"community",label:"Community",icon:<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>},
+    {id:"social",label:"Feed",icon:<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>},
     {id:"workout",label:"Workout",icon:<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 4v16M18 4v16M2 9h4M18 9h4M2 15h4M18 15h4M6 9h12M6 15h12"/></svg>},
     {id:"profile",label:"Profile",icon:<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>},
   ];

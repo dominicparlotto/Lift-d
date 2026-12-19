@@ -1,6 +1,6 @@
 # Gym App
 
-A mobile-style fitness app (React + Vite) with four tabs: Nutrition, Feed (social), Workout, Profile.
+A mobile-style fitness app (React + Vite) with five tabs: Nutrition, Community, Feed (social, the starting tab), Workout, Profile.
 
 ## Stack
 - React 18, Vite
@@ -16,7 +16,7 @@ A mobile-style fitness app (React + Vite) with four tabs: Nutrition, Feed (socia
 - Password fields use `PasswordInput.jsx` (show/hide eye toggle) everywhere.
 - Exercise-linked clips: `clips.exercises` (text[] of exercise names from `src/data/workouts.js`) — those exercises show "▶ Form" in the Workout log, opening `ClipPlayer` (Reel.jsx). Admins set links in Clips → ⋯ → Edit clip, or when adding a clip.
 - Shareable PR card: `src/utils/prCard.js` draws a 1080×1920 story image on a canvas; `PRShare.jsx` previews it and uses the Web Share API (files) when available, else "Save image". Opened from Profile → PRs ("📸 Story") and the Workout tab's Personal Records (📤).
-- Bottom nav: Nutrition, Feed (posts + Clips), Community (`CommunityTab.jsx` → GymList/GymRoom; gym invite links land here), Workout, Profile.
+- Bottom nav: Nutrition, Community (`CommunityTab.jsx` → GymList/GymRoom; gym invite links land here), Feed (posts + Clips, the tab the app opens on), Workout, Profile.
 - Feedback: Settings → Send Feedback writes to `feedback` (insert-only for users; admins read it in Settings → Feedback Inbox, or Supabase Table Editor → feedback).
 - Light/dark theme: Settings → Dark Mode. Colours are CSS variables in `:root` (dark) overridden by `:root[data-theme="light"]` in styles.css; choice saved per device (`src/utils/theme.js`, applied early by a script in app/index.html). Use `var(--text|--muted|--line|--fill|--surface|--bar)` for new UI instead of hard-coded white/navy, except on video overlays and gradient buttons.
 - Private accounts (Instagram-style): `profiles.is_private`; following a private account inserts a `follows` row with `status='pending'` (trigger `private.set_follow_status`), the owner approves (update to `accepted`) or declines (delete) in Profile → Follow requests; going public auto-approves pending requests. Posts RLS uses `private.can_see_posts(viewer, author)` (own, or not blocked and (public or accepted follower)); comments inherit it. Private profiles still show name/photo/bio and counts (`profile_stats` RPC). `user.following` = accepted, `user.requested` = pending.
