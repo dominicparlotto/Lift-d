@@ -5,8 +5,8 @@ Steps marked **(you)** need your accounts, password or money. Everything else is
 ## 0. The business
 
 - ✅ **LLC formed:** Lift'd Labs LLC, Texas, effective Dec 17, 2026 (SOS file no. 6000109076). The Terms, Privacy Policy, site footers and the listing's copyright line use this name.
-- **(you)** **EIN** (free, instant): irs.gov → "Apply for an EIN online" → LLC, 1 member, Texas, "Started a new business", start date Dec 17, 2026. Download the CP 575 letter right away.
-- **(you)** **D-U-N-S number** (free, about 5 business days): developer.apple.com/enroll/duns-lookup. Use the legal name and address **exactly** as on the Certificate of Formation.
+- ✅ **EIN** received (Dec 18, 2026; issued to "Liftd Labs LLC", since the IRS form rejects apostrophes). Keep the CP 575 letter somewhere safe, not in this repo.
+- ✅ **D-U-N-S number** received (Dec 30, 2026)
 - **(you)** Business bank account (with the EIN + formation certificate). Needed before the app earns money.
 - Every year by **May 15**: Texas franchise tax report + Public Information Report (most small LLCs owe $0 but must still file).
 
@@ -27,7 +27,8 @@ Steps marked **(you)** need your accounts, password or money. Everything else is
 
 ## 3. Apple Developer Program ($99/year)
 
-- **(you)** Once the D-U-N-S number arrives, enrol **as an organisation** at developer.apple.com/programs/enroll, so **Lift'd Labs LLC** shows as the seller.
+- ⏳ **Enrolment submitted** Dec 30, 2026 (Enrollment ID 4Y9K5X95T6). Apple is verifying that you can sign for the company; next, their email asks you to pay the $99.
+- Enrol **as an organisation** at developer.apple.com/programs/enroll, so **Lift'd Labs LLC** shows as the seller.
   - Use an Apple Account on the company domain if you can (for example support@joinliftd.com).
   - Legal entity name: `Lift'd Labs LLC`. Website: `https://joinliftd.com`.
   - Apple may phone you to confirm you can sign for the company. Approval usually takes a few days.
