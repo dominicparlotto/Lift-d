@@ -34,7 +34,7 @@ Steps marked **(you)** need your accounts, password or money. Everything else is
   - Apple may phone you to confirm you can sign for the company. Approval usually takes a few days.
 - **(you)** Once approved, note your **Team ID** (Membership details page) and send it to Claude. It isn't secret: it goes into `public/.well-known/apple-app-site-association`, replacing `TEAMID`, which makes joinliftd.com/app links open the app.
 
-## 4. Push notification key
+## 4. Push notification key ✅ (Dec 30, 2026: key "Liftd Push", Sandbox & Production, team scoped; secrets saved in Supabase)
 
 1. **(you)** developer.apple.com → Certificates, IDs & Profiles → **Keys** → ＋ → name it "Lift'd push" → tick **Apple Push Notifications service (APNs)** → Continue → Register → **Download** the `.p8` file. Apple only lets you download it once, so keep it safe.
 2. **(you)** Supabase dashboard → Edge Functions → **Secrets** → add:
