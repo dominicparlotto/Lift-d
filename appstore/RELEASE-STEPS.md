@@ -27,7 +27,7 @@ Steps marked **(you)** need your accounts, password or money. Everything else is
 
 ## 3. Apple Developer Program ($99/year)
 
-- ⏳ **Enrolment submitted** Dec 30, 2026 (Enrollment ID 4Y9K5X95T6). Apple is verifying that you can sign for the company; next, their email asks you to pay the $99.
+- ✅ **Enrolled** as Lift'd Labs LLC (Dec 30, 2026). Team ID `36FG5U2FP2`, now in the Xcode project and `public/.well-known/apple-app-site-association`.
 - Enrol **as an organisation** at developer.apple.com/programs/enroll, so **Lift'd Labs LLC** shows as the seller.
   - Use an Apple Account on the company domain if you can (for example support@joinliftd.com).
   - Legal entity name: `Lift'd Labs LLC`. Website: `https://joinliftd.com`.

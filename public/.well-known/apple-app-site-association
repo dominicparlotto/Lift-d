@@ -2,7 +2,7 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["TEAMID.com.joinliftd.app"],
+        "appIDs": ["36FG5U2FP2.com.joinliftd.app"],
         "components": [
           { "/": "/app/*", "comment": "Post, clip, profile, DM and gym-invite links open the iPhone app" },
           { "/": "/app", "comment": "The app page itself" }
