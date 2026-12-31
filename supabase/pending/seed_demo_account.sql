@@ -31,7 +31,7 @@ begin
   delete from public.workout_entries where user_id = me;
   delete from public.food_entries where user_id = me;
   delete from public.posts where user_id = me;
-  delete from public.gyms where created_by = me and name = 'Lift''d Demo Gym';
+  delete from public.gyms where created_by = me and name in ('Lift''d Demo Gym', 'Ironleaf Strength Club');
 
   -- Six weeks of Mon–Fri training (push / pull / legs / upper / run), weights creeping up each week,
   -- so PRs, streaks, badges and the weekly chart all have something to show.
@@ -81,7 +81,7 @@ begin
     (me, 'First 3.5 mile run without stopping. Slowly becoming a cardio person 🏃', 'Cardio', 'All', 'All', now() - interval '10 days');
 
   -- A gym (the trigger makes the account its owner and adds #general), some chat, and a live check-in.
-  insert into public.gyms (name, location, created_by) values ('Lift''d Demo Gym', 'Austin, TX', me) returning id into gym;
+  insert into public.gyms (name, location, created_by) values ('Ironleaf Strength Club', 'Austin, TX', me) returning id into gym;
   select id into chan from public.gym_channels where gym_id = gym order by created_at limit 1;
   insert into public.messages (channel_id, user_id, content, created_at) values
     (chan, me, 'Welcome to the gym chat! Post your session plans here 💪', now() - interval '3 hours'),

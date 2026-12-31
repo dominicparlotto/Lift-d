@@ -6,7 +6,7 @@ Copy each field into App Store Connect → your app. Character limits are checke
 
 | Field | Value |
 |---|---|
-| Name (≤30) | `Lift'd: Gym Crew & Form Clips` (29) |
+| Name (≤30) | `Lift'd: Meet Friends & Get Big` (30) |
 | Subtitle (≤30) | `Workout log, form tips & PRs` (28) |
 | Bundle ID | `com.joinliftd.app` |
 | SKU | `liftd-ios-1` |
@@ -83,18 +83,17 @@ lifting,weightlifting,tracker,exercise,fitness,macros,buddy,beginner,strength,tr
 
 ## Screenshots
 
-Required: **6.9" iPhone, 1320 × 2868** (Apple scales these down for smaller iPhones). 3–10 images. Taken from the iOS Simulator (iPhone 17 Pro Max) signed in as the demo account, so they show real app screens:
+Saved in `appstore/screenshots/` (1320 × 2868 PNG, no transparency, for the iPhone 6.9" Display slot). The same seven at 1206 × 2622 are in `appstore/screenshots/6.3-inch/` for the 6.3" slot ("iPhone with Dynamic Island, medium display"); remake them with `sips -z 2622 1206 <in> --out 6.3-inch/<in>`. Each one has a headline on the app's background; the unframed originals are in `appstore/screenshots/raw/`. The first three are what make Lift'd different, because they're the ones shown in search results. Upload them in this order:
 
-Saved in `appstore/screenshots/` (JPEG, no transparency, taken Dec 18, 2026). Upload them in this order:
+1. `01-gym-chat.png`: "Meet your gym crew", gym members planning tonight's session, 3 training now
+2. `02-form-clips.png`: "Learn proper form", the barbell bench press clip with its coaching cue
+3. `03-leaderboard.png`: "Climb the ranks", the gym's weekly volume leaderboard
+4. `04-post-progress.png`: "Post your PRs", a member's deadlift PR video in the Feed with likes and comments
+5. `05-workout-log.png`: "Log every lift", sets with the ▶ Form button
+6. `06-pr-story.png`: "Make it a story", the PR story card
+7. `07-nutrition.png`: "Hit your macros", today's macros against the targets
 
-1. `02-clips.jpg`: a form clip with a coaching cue on screen (strongest first image)
-2. `01-gym-room.jpg`: gym chat with "1 person is training here now"
-3. `03-workout-log.jpg`: Barbell Bench Press with three sets and the ▶ Form button
-4. `04-profile-prs.jpg`: profile with workouts / PRs and the PR cards
-5. `06-pr-story.jpg`: the shareable PR story card
-6. `07-nutrition.jpg`: today's macros against the bulk targets
-
-Not taken: the Feed, because other members' real accounts show up in it; keep real users out of marketing images.
+To reframe: `swift scripts/frame-screenshot.swift raw/<file> <out> "Headline" "Subtitle"`. The gym members in shots 1, 3 and 4 are fictional, created by `supabase/pending/screenshot_cast.sql` and removed again with `screenshot_cast_cleanup.sql`. Keep real users out of marketing images.
 
 ## Age rating questionnaire
 
@@ -105,6 +104,8 @@ Not taken: the Feed, because other members' real accounts show up in it; keep re
 | Unrestricted web access | No |
 | User-generated content | **Yes** |
 | Messaging and chat | **Yes** |
+| Social media disabled for users under 13 | No (the app doesn't call Apple's Declared Age Range API; under-13s can't sign up at all) |
+| Shared location | **Yes** (gym check-ins tell your gym's members you're training there right now; no GPS) |
 | Advertising | No |
 | Cartoon or fantasy violence | None |
 | Realistic violence | None |
@@ -116,7 +117,8 @@ Not taken: the Feed, because other members' real accounts show up in it; keep re
 | Health or wellness topics | **Yes** (fitness and nutrition targets) |
 | Alcohol, tobacco or drug use or references | None |
 | Sexual content or nudity | None |
-| Simulated gambling / gambling / contests / loot boxes | None / No |
+| Simulated gambling / gambling / loot boxes | None / No |
+| Contests | **Infrequent** (weekly gym leaderboards rank members; no prizes) |
 
 Apple works out the rating from these answers. Our Terms require users to be 13+. If Apple's result comes out lower than 13+, choose 13+ in the age-rating override so the store matches the Terms.
 
@@ -144,16 +146,14 @@ These match the Privacy Policy and the privacy manifest in the Xcode project (`i
 
 ## App Review information
 
-**Sign-in required:** Yes. Demo account: *(fill in after it's created and seeded)*
+**Sign-in required:** Yes. Demo account: `review@joinliftd.com` (@liftd_review). Type the password into App Store Connect yourself; it is not stored here.
 
-- Email: `__________`
-- Password: `__________`
 
 **Notes for the reviewer** (paste into "Notes"):
 
 > Thank you for reviewing Lift'd, a free gym community and workout-tracking app.
 >
-> DEMO ACCOUNT: the account above already has logged workouts, PRs, posts, a gym with chat and leaderboard, and follows. Tabs: Nutrition, Feed (posts and Clips), Community (gyms), Workout, Profile.
+> DEMO ACCOUNT: the account above already has logged workouts, PRs, posts, food logged today, and a gym with chat, a live check-in and a leaderboard. The app opens on the Feed. Tabs: Nutrition, Community (gyms), Feed (posts and Clips), Workout, Profile.
 >
 > USER-GENERATED CONTENT (Guideline 1.2). Lift'd has posts, comments, gym chat and direct messages, with these safeguards:
 > • Terms: sign-up requires agreeing to the Terms of Use (zero tolerance for objectionable content and abusive users) and confirming the user is 13+.

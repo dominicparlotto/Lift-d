@@ -61,15 +61,13 @@ This builds the app code, copies it into the Xcode project and opens Xcode. Then
 2. Tell Claude the **email only** (never the password). Claude runs `supabase/pending/seed_demo_account.sql`, which adds six weeks of workouts, PRs, food, posts, a gym with chat and a live check-in.
 3. **(you)** Put the email and password into App Store Connect → App Review Information.
 
-## 7. Screenshots ✅ (Dec 18, 2026)
+## 7. Screenshots ✅ (Dec 30, 2026)
 
-Done: six screenshots are in `appstore/screenshots/` (see `LISTING.md` for the upload order). To retake them: 
-
-With the demo account seeded and the Xcode licence accepted, Claude can run the app in the iPhone 17 Pro Max simulator and save the 1320 × 2868 screenshots listed in `LISTING.md` into `appstore/screenshots/`.
+Seven framed screenshots are in `appstore/screenshots/` (see `LISTING.md` for the order and how to retake or reframe them). Upload them on the version page → **App Previews and Screenshots** tab (not the Header tab, which is a separate wide banner).
 
 ## 8. App Store Connect
 
-1. **(you)** appstoreconnect.apple.com → Apps → ＋ → New App: iOS, name `Lift'd: Gym Crew & Form Clips`, bundle ID `com.joinliftd.app`, SKU `liftd-ios-1`.
+1. **(you)** appstoreconnect.apple.com → Apps → ＋ → New App: iOS, name `Lift'd: Meet Friends & Get Big`, bundle ID `com.joinliftd.app`, SKU `liftd-ios-1`.
 2. **(you)** Fill in everything from `appstore/LISTING.md`: description, keywords, URLs, age rating, App Privacy, review notes and screenshots.
 
 ## 9. Upload and submit
